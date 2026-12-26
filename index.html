@@ -50,7 +50,7 @@ footer>div{max-width:616px;margin:auto;display:flex;justify-content:space-betwee
 <div class="bar"><input id="search" type="search" placeholder="Search (rice, ಅಕ್ಕಿ…)" aria-label="Search"><button id="editBtn">Edit list</button><button id="clear">Clear</button></div>
 <div class="row head" id="head"><span>Sl</span><span>Item</span><span>Qty</span><span>Unit</span></div>
 <div id="list"></div>
-<div class="bar"><input id="newName" placeholder="New item name" aria-label="New item name"><button id="addBtn">Add item</button></div>
+<div class="bar"><input id="newName" placeholder="New item name" aria-label="New item name"><button id="addBtn">Add item </button></div>
 <label for="note">Note to shop owner</label>
 <textarea id="note" rows="3" placeholder="Brand, size or extra requests"></textarea>
 <label><input type="checkbox" id="all">Include items without a quantity in the PDF</label>
@@ -119,8 +119,8 @@ if(!S.date){const d=new Date();S.date=new Date(d-d.getTimezoneOffset()*6e4).toIS
 $('date').value=S.date;
 ['date','note'].forEach(id=>$(id).oninput=()=>{S[id]=$(id).value;save()});
 $('search').oninput=draw;
-$('editBtn').onclick=()=>{editing=!editing;$('editBtn').textContent=editing?'Done':'Edit list';draw()};
-twice($('clear'),()=>{S.items.forEach(i=>i.q='');S.note=$('note').value='';save();draw()});
+$('editBtn').onclick=()=>{editing=!editing;$('editBtn').textContent=editing?'Done':'Edit list ';draw()};
+twice($('clear '),()=>{S.items.forEach(i=>i.q='');S.note=$('note').value='';save();draw()});
 $('addBtn').onclick=()=>{const n=$('newName').value.trim();if(!n)return;S.items.push({n,e:'',q:'',u:'kg'});$('newName').value=$('search').value='';save();draw();$('list').lastChild.scrollIntoView({block:'center'})};
 // Drawn on a canvas so that Kannada letters join correctly
 async function makePdf(){
